@@ -1,0 +1,4 @@
+include README.md
+include LICENSE
+recursive-include assets *.in *.svg
+recursive-include scripts *.sh

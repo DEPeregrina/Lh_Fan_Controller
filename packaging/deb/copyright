@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: LH Fan Controller
+Source: https://github.com/DEPeregrina/lh-fan-controller
+Files: *
+Copyright: 2026 Dani
+License: GPL-3+
+ Este programa es software libre: puede redistribuirlo y modificarlo bajo los
+ términos de la GNU General Public License publicada por la Free Software
+ Foundation, ya sea la versión 3 de la licencia o cualquier versión posterior.
+ .
+ En sistemas Debian, el texto completo de la licencia GPL versión 3 se encuentra
+ en /usr/share/common-licenses/GPL-3.

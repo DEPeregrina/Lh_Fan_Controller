@@ -1,0 +1,53 @@
+name: Build Debian package
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-deb:
+    runs-on: ubuntu-24.04
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install build dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "PyInstaller>=6.21,<7"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Build package
+        run: ./scripts/build-deb.sh
+
+      - name: Inspect package
+        run: |
+          dpkg-deb --info dist/lh-fan-controller_*_amd64.deb
+          dpkg-deb --contents dist/lh-fan-controller_*_amd64.deb
+          sha256sum dist/lh-fan-controller_*_amd64.deb > dist/SHA256SUMS
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lh-fan-controller-deb
+          path: |
+            dist/lh-fan-controller_*_amd64.deb
+            dist/SHA256SUMS
+          if-no-files-found: error

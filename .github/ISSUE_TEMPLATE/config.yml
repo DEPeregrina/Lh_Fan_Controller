@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Fallo de seguridad
+    url: mailto:lukihayproductions@gmail.com?subject=%5BSeguridad%5D%20LH%20Fan%20Controller
+    about: Repórtalo en privado por correo, nunca en un Issue público.

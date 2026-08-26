@@ -1,0 +1,13 @@
+Package: lh-fan-controller
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: @ARCH@
+Maintainer: Dani <318822164+DEPeregrina@users.noreply.github.com>
+Installed-Size: @INSTALLED_SIZE@
+Depends: nbfc-linux (>= 0.5.2), libc6 (>= 2.39), libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libxcb1, libxcb-cursor0, libxcb-xinerama0
+Homepage: https://github.com/DEPeregrina/lh-fan-controller
+Description: Control gráfico seguro de ventiladores mediante NBFC-Linux
+ LH Fan Controller ofrece perfiles térmicos, control manual, soporte para
+ múltiples ventiladores y monitorización del sistema en una interfaz PyQt6.
+ Requiere un perfil NBFC-Linux compatible con el portátil.

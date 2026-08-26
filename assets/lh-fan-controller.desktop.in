@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=LH Fan Controller
+Comment=Control seguro de ventiladores mediante NBFC-Linux
+Exec=@EXEC@
+TryExec=@EXEC@
+Icon=lh-fan-controller
+Terminal=false
+Categories=Utility;
+StartupNotify=true

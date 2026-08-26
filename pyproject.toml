@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lh-fan-controller"
+version = "3.6.1"
+description = "Widget PyQt6 para monitorizar y controlar NBFC Linux"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["PyQt6>=6.6,<7"]
+classifiers = [
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Homepage = "https://github.com/DEPeregrina/lh-fan-controller"
+Issues = "https://github.com/DEPeregrina/lh-fan-controller/issues"
+
+[project.scripts]
+lh-fan-controller = "fan_widget.main:main"
+lh-fan-profile = "fan_widget.profile_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fan_widget*"]
